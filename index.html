@@ -856,7 +856,9 @@
         /* ---- hero stage ---- */
         .stage {
             position: relative;
-            height: 585px
+            height: auto;
+            min-height: 0;
+            padding: 28px 0 42px
         }
 
         .plx {
@@ -864,19 +866,12 @@
         }
 
         .ed-wrap {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 64px;
+            position: relative;
+            top: auto;
+            left: auto;
+            right: auto;
+            width: 100%;
             z-index: 1
-        }
-
-        .ph-wrap {
-            position: absolute;
-            right: -6px;
-            bottom: -10px;
-            width: 232px;
-            z-index: 2
         }
 
         .editor {
@@ -1074,75 +1069,6 @@
             color: var(--mut)
         }
 
-        /* ---- phone frame (real screenshot slot) ---- */
-        .phone {
-            position: relative;
-            width: 232px;
-            height: 478px;
-            border-radius: 36px;
-            border: 3px solid #1B2B4A;
-            background: #0B1526;
-            box-shadow: 0 34px 90px rgba(2, 8, 24, .7), 0 0 70px rgba(84, 197, 248, .14);
-            animation: phIn .9s .5s var(--ease) both
-        }
-
-        @keyframes phIn {
-            from {
-                opacity: 0;
-                transform: translateY(44px)
-            }
-
-            to {
-                opacity: 1;
-                transform: none
-            }
-        }
-
-        .p-screen {
-            position: absolute;
-            inset: 7px;
-            border-radius: 28px;
-            overflow: hidden;
-            background: #0D1830
-        }
-
-        .p-island {
-            position: absolute;
-            top: 9px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 70px;
-            height: 17px;
-            border-radius: 10px;
-            background: #04070F;
-            z-index: 5
-        }
-
-        .p-label {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            width: max-content;
-            max-width: 100%;
-            margin: 12px auto 0;
-            font-family: var(--fm);
-            font-size: 10px;
-            color: var(--txt2);
-            background: rgba(13, 22, 40, .92);
-            border: 1px solid var(--line2);
-            border-radius: 99px;
-            padding: 6px 13px;
-            box-shadow: 0 10px 26px rgba(2, 8, 24, .5)
-        }
-
-        .p-label i {
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--cyan);
-            flex: none
-        }
-
         /* ---- screenshot slots ---- */
         .shot {
             position: relative;
@@ -1154,13 +1080,6 @@
 
         .shot--wide {
             aspect-ratio: 16/10
-        }
-
-        .shot--phone {
-            position: absolute;
-            inset: 0;
-            border: 0;
-            border-radius: 0
         }
 
         .shot--stream {
@@ -1188,7 +1107,7 @@
             inset: 0;
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center;
             opacity: 0;
             transition: opacity .5s
@@ -1271,19 +1190,6 @@
             color: var(--mut)
         }
 
-        .shot--phone .shot-ic {
-            width: 30px;
-            height: 30px
-        }
-
-        .shot--phone .shot-name {
-            font-size: 16px
-        }
-
-        .shot--phone .shot-fallback {
-            gap: 8px
-        }
-
         .shot--sm .shot-note,
         .shot--sm .shot-path,
         .shot--sm .shot-hint {
@@ -1317,12 +1223,13 @@
 
         .cf2 {
             left: -12px;
-            bottom: 150px
+            bottom: 28px
         }
 
         .cf3 {
             right: -16px;
-            top: 66px
+            top: auto;
+            bottom: 92px
         }
 
         .chip-float {
@@ -2020,20 +1927,595 @@
             gap: 10px
         }
 
-        .feat-shots {
-            display: flex;
-            flex-direction: column;
-            gap: 12px
-        }
-
         .feat-shots .shot {
             box-shadow: 0 16px 40px rgba(2, 8, 24, .4)
         }
 
-        .feat-thumbs {
+
+        /* ---- Stream Pro simulated mobile app preview ---- */
+        .stream-showcase {
+            width: 100%;
+            max-width: 430px;
+            margin-inline: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 13px
+        }
+
+        .stream-device {
+            padding: 9px;
+            border: 1px solid rgba(125, 165, 255, .28);
+            border-radius: 28px;
+            background: linear-gradient(145deg, #17243A, #080E19 55%, #111D33);
+            box-shadow: 0 26px 66px rgba(2, 8, 24, .62), 0 0 44px rgba(84, 197, 248, .07)
+        }
+
+        .stream-screen {
+            overflow: hidden;
+            border: 1px solid rgba(125, 165, 255, .12);
+            border-radius: 20px;
+            background: #081321
+        }
+
+        .stream-device-top {
+            height: 13px;
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px
+            place-items: center;
+            background: #050B14
+        }
+
+        .stream-device-top span {
+            width: 48px;
+            height: 4px;
+            border-radius: 99px;
+            background: #263650
+        }
+
+        .spv-appbar {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 13px;
+            border-bottom: 1px solid var(--line);
+            background: rgba(13, 22, 40, .95)
+        }
+
+        .spv-brand-mark {
+            width: 23px;
+            height: 23px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 7px;
+            background: var(--grad);
+            color: #06101F;
+            font-size: 13px;
+            font-weight: 800
+        }
+
+        .spv-brand-name {
+            font-family: var(--fd);
+            font-size: 13px;
+            font-weight: 700
+        }
+
+        .spv-demo-label {
+            margin-left: auto;
+            padding: 3px 7px;
+            border: 1px solid rgba(84, 197, 248, .3);
+            border-radius: 99px;
+            color: var(--cyan);
+            background: rgba(84, 197, 248, .07);
+            font: 8px var(--fm);
+            letter-spacing: .7px
+        }
+
+        .spv-search {
+            width: 27px;
+            height: 27px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            color: var(--txt2)
+        }
+
+        .spv-search svg {
+            width: 14px;
+            height: 14px
+        }
+
+        .spv-player {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background:
+                radial-gradient(ellipse at 68% 25%, rgba(167, 139, 250, .62), transparent 28%),
+                radial-gradient(ellipse at 26% 75%, rgba(44, 217, 197, .32), transparent 35%),
+                linear-gradient(135deg, #0A1A35, #173D70 48%, #17132F)
+        }
+
+        .spv-player::before {
+            content: '';
+            position: absolute;
+            width: 58%;
+            aspect-ratio: 1;
+            top: -33%;
+            right: 8%;
+            border: 1px solid rgba(255, 255, 255, .18);
+            border-radius: 50%;
+            box-shadow: 0 0 0 18px rgba(255, 255, 255, .035), 0 0 0 42px rgba(255, 255, 255, .025)
+        }
+
+        .spv-player::after {
+            content: '';
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(transparent, rgba(2, 7, 16, .72))
+        }
+
+        .spv-player-kicker {
+            position: absolute;
+            z-index: 1;
+            top: 11px;
+            left: 12px;
+            padding: 4px 7px;
+            border: 1px solid rgba(255, 255, 255, .25);
+            border-radius: 5px;
+            color: rgba(255, 255, 255, .92);
+            background: rgba(4, 7, 15, .3);
+            font: 8px var(--fm);
+            letter-spacing: 1px
+        }
+
+        .spv-play {
+            position: absolute;
+            z-index: 1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, .72);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(255, 255, 255, .14);
+            -webkit-backdrop-filter: blur(6px);
+            backdrop-filter: blur(6px)
+        }
+
+        .spv-play svg {
+            width: 18px;
+            height: 18px;
+            margin-left: 2px
+        }
+
+        .spv-player-time {
+            position: absolute;
+            z-index: 1;
+            right: 12px;
+            bottom: 24px;
+            color: rgba(255, 255, 255, .92);
+            font: 8px var(--fm)
+        }
+
+        .spv-player-progress {
+            position: absolute;
+            z-index: 1;
+            left: 12px;
+            right: 12px;
+            bottom: 12px;
+            height: 3px;
+            overflow: hidden;
+            border-radius: 99px;
+            background: rgba(255, 255, 255, .28)
+        }
+
+        .spv-player-progress span {
+            display: block;
+            width: 38%;
+            height: 100%;
+            border-radius: inherit;
+            background: #fff
+        }
+
+        .spv-details {
+            padding: 13px 14px 14px
+        }
+
+        .spv-title {
+            color: var(--txt);
+            font: 700 15px/1.35 var(--fd);
+            letter-spacing: -.15px
+        }
+
+        .spv-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px 11px;
+            margin-top: 5px;
+            color: var(--mut);
+            font-size: 9px
+        }
+
+        .spv-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 11px 0;
+            padding-bottom: 11px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .spv-like {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 10px;
+            border: 1px solid var(--line);
+            border-radius: 9px;
+            color: var(--txt2);
+            background: rgba(17, 29, 51, .62);
+            font: 9px var(--fm);
+            transition: color .2s, border-color .2s, background .2s
+        }
+
+        .spv-like svg {
+            width: 14px;
+            height: 14px
+        }
+
+        .spv-like.is-liked {
+            color: #FF7892;
+            border-color: rgba(255, 120, 146, .42);
+            background: rgba(255, 84, 112, .09)
+        }
+
+        .spv-action-hint {
+            margin-left: auto;
+            color: var(--mut);
+            font: 8px var(--fm)
+        }
+
+        .spv-channel {
+            display: flex;
+            align-items: center;
+            gap: 9px
+        }
+
+        .spv-channel-avatar {
+            width: 32px;
+            height: 32px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #06101F;
+            background: linear-gradient(135deg, var(--cyan), var(--teal));
+            font: 700 10px var(--fd)
+        }
+
+        .spv-channel-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3
+        }
+
+        .spv-channel-info strong {
+            color: var(--txt);
+            font-size: 10px
+        }
+
+        .spv-channel-info span {
+            margin-top: 3px;
+            color: var(--mut);
+            font-size: 8px
+        }
+
+        .spv-subscribe {
+            margin-left: auto;
+            padding: 5px 8px;
+            border: 1px solid rgba(84, 197, 248, .28);
+            border-radius: 7px;
+            color: var(--cyan);
+            background: rgba(84, 197, 248, .07);
+            font: 8px var(--fm);
+            white-space: nowrap
+        }
+
+        .spv-description {
+            margin-top: 9px;
+            color: var(--txt2);
+            font-size: 9px;
+            line-height: 1.55
+        }
+
+        .spv-tabs {
+            display: flex;
+            gap: 18px;
+            margin-top: 13px;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .spv-tab {
+            position: relative;
+            padding: 8px 1px 9px;
+            color: var(--mut);
+            font-size: 10px;
+            font-weight: 600
+        }
+
+        .spv-tab[aria-selected="true"] {
+            color: var(--cyan)
+        }
+
+        .spv-tab[aria-selected="true"]::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            border-radius: 2px;
+            background: var(--grad)
+        }
+
+        .spv-tab-count {
+            margin-left: 3px;
+            font: 8px var(--fm);
+            opacity: .75
+        }
+
+        .spv-panel {
+            padding-top: 10px
+        }
+
+        .spv-related-list,
+        .spv-comments {
+            display: flex;
+            flex-direction: column;
+            gap: 8px
+        }
+
+        .spv-related-card {
+            display: grid;
+            grid-template-columns: 96px minmax(0, 1fr);
+            align-items: center;
+            gap: 10px;
+            padding: 7px;
+            border: 1px solid rgba(125, 165, 255, .1);
+            border-radius: 10px;
+            background: rgba(13, 22, 40, .62)
+        }
+
+        .spv-related-thumb {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            border-radius: 7px;
+            color: #fff;
+            background: linear-gradient(135deg, #103D58, #176F83 55%, #1B254D)
+        }
+
+        .spv-related-thumb::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, transparent 35%, rgba(4, 7, 15, .5))
+        }
+
+        .spv-related-thumb svg {
+            position: relative;
+            z-index: 1;
+            width: 15px;
+            height: 15px
+        }
+
+        .spv-related-thumb.purple {
+            background: linear-gradient(135deg, #38245F, #874AC0 60%, #1B254D)
+        }
+
+        .spv-related-thumb.amber {
+            background: linear-gradient(135deg, #5A351F, #C17842 60%, #30234A)
+        }
+
+        .spv-related-info {
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 4px
+        }
+
+        .spv-related-info strong {
+            color: var(--txt);
+            font-size: 9px;
+            line-height: 1.35
+        }
+
+        .spv-related-info span {
+            color: var(--mut);
+            font-size: 7.5px
+        }
+
+        .spv-comment-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px
+        }
+
+        .spv-comment-avatar {
+            width: 25px;
+            height: 25px;
+            flex: none;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            color: #081321;
+            background: linear-gradient(135deg, #FFCF88, #FF8B76);
+            font: 700 9px var(--fd)
+        }
+
+        .spv-comment-avatar.second {
+            background: linear-gradient(135deg, #B6A0FF, #65D6EC)
+        }
+
+        .spv-comment-avatar.you {
+            background: linear-gradient(135deg, var(--cyan), var(--teal))
+        }
+
+        .spv-comment-body {
+            min-width: 0;
+            flex: 1
+        }
+
+        .spv-comment-head {
+            display: flex;
+            align-items: baseline;
+            gap: 7px;
+            font-size: 8px
+        }
+
+        .spv-comment-head strong {
+            color: var(--txt)
+        }
+
+        .spv-comment-head span {
+            color: var(--mut);
+            font-size: 7px
+        }
+
+        .spv-comment-body p {
+            margin-top: 3px;
+            color: var(--txt2);
+            font-size: 8.5px;
+            line-height: 1.45;
+            word-break: break-word
+        }
+
+        .spv-comment-form {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 4px
+        }
+
+        .spv-comment-input {
+            width: 100%;
+            min-width: 0;
+            height: 35px;
+            padding: 0 10px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            outline: none;
+            color: var(--txt);
+            background: rgba(4, 7, 15, .55);
+            font: 9px var(--fb)
+        }
+
+        .spv-comment-input:focus {
+            border-color: rgba(84, 197, 248, .55);
+            box-shadow: 0 0 0 3px rgba(84, 197, 248, .08)
+        }
+
+        .spv-comment-input::placeholder {
+            color: #6F7F99
+        }
+
+        .spv-post {
+            height: 35px;
+            flex: none;
+            padding: 0 12px;
+            border: 1px solid rgba(84, 197, 248, .32);
+            border-radius: 8px;
+            color: #051321;
+            background: var(--cyan);
+            font: 700 8.5px var(--fm)
+        }
+
+        .spv-demo-note {
+            color: var(--mut);
+            text-align: center;
+            font: 8px var(--fm);
+            letter-spacing: .2px
+        }
+
+        /* ---- signed upload progress card ---- */
+        .sp-upload {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 12px 13px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            background: rgba(13, 22, 40, .82);
+            box-shadow: 0 12px 32px rgba(2, 8, 24, .35)
+        }
+
+        .sp-upload>svg {
+            width: 19px;
+            height: 19px;
+            flex: none;
+            color: var(--cyan)
+        }
+
+        .sp-up-col {
+            flex: 1;
+            min-width: 0
+        }
+
+        .sp-up-name {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 7px;
+            color: var(--txt2);
+            font: 9px var(--fm)
+        }
+
+        .sp-up-name em {
+            color: var(--green);
+            font-style: normal;
+            white-space: nowrap
+        }
+
+        .sp-track {
+            height: 5px;
+            overflow: hidden;
+            border-radius: 3px;
+            background: var(--ink4)
+        }
+
+        .sp-fill {
+            width: 6%;
+            height: 100%;
+            border-radius: inherit;
+            background: linear-gradient(90deg, var(--cyan), var(--green));
+            animation: spUploadProgress 6s ease-in-out infinite
+        }
+
+        @keyframes spUploadProgress {
+            0% {
+                width: 6%
+            }
+
+            55% {
+                width: 82%
+            }
+
+            75%,
+            84% {
+                width: 97%
+            }
+
+            100% {
+                width: 6%
+            }
         }
 
         /* pillars */
@@ -2614,13 +3096,6 @@
                 right: auto
             }
 
-            .ph-wrap {
-                position: relative;
-                right: auto;
-                bottom: auto;
-                margin: -52px 10px 0 auto
-            }
-
             .cf2,
             .cf3 {
                 display: none
@@ -2769,14 +3244,6 @@
         @media (max-width:380px) {
             .cl {
                 font-size: 10.5px
-            }
-
-            .phone {
-                width: 216px
-            }
-
-            .ph-wrap {
-                width: 216px
             }
         }
 
@@ -3093,7 +3560,8 @@
                                 <code>    <span class="s">'Clean Architecture'</span><span class="p">,</span></code>
                             </div>
                             <div class="cl" style="--i:4">
-                                <code>    <span class="s">'BLoC / Cubit'</span><span class="p">,</span></code></div>
+                                <code>    <span class="s">'BLoC / Cubit'</span><span class="p">,</span></code>
+                            </div>
                             <div class="cl" style="--i:5">
                                 <code>    <span class="s">'Cloudinary Media Uploads'</span><span class="p">,</span></code>
                             </div>
@@ -3130,29 +3598,7 @@
                     </div>
                 </div>
 
-                <div class="ph-wrap plx" data-depth="16">
-                    <div class="phone">
-                        <div class="p-screen">
-                            <!-- Asset slot: add a real portrait screenshot at assets/screenshots/stream-pro-mobile.png -->
-                            <div class="shot shot--phone shot--stream">
-                                <img class="shot-img" src="assets/screenshots/stream-pro-mobile.png"
-                                    alt="Stream Pro Flutter mobile app — home feed screen" loading="eager"
-                                    fetchpriority="high" decoding="async" draggable="false">
-                                <div class="shot-fallback">
-                                    <svg class="shot-ic" aria-hidden="true">
-                                        <use href="#i-image" />
-                                    </svg>
-                                    <span class="shot-name">Stream Pro</span>
-                                    <span class="shot-note">Real screenshot coming soon</span>
-                                    <span class="shot-path">assets/screenshots/stream-pro-mobile.png</span>
-                                    <span class="shot-hint">Portrait PNG · 1080 × 2340 recommended</span>
-                                </div>
-                            </div>
-                            <div class="p-island" aria-hidden="true"></div>
-                        </div>
-                    </div>
-                    <div class="p-label"><i aria-hidden="true"></i>Stream Pro · Mobile client</div>
-                </div>
+
 
                 <div class="cf-wrap cf1 plx" data-depth="26">
                     <div class="chip-float"><svg aria-hidden="true">
@@ -3309,12 +3755,14 @@
                                 <mark>BLoC/Cubit</mark>, Provider, and dependency injection to keep applications
                                 organized and easier to test and extend. I also apply SOLID principles and patterns such
                                 as the Repository Pattern, while continuing to improve my testing and engineering
-                                practices.</p>
+                                practices.
+                            </p>
                             <p class="rv" style="--d:.2s">Across my projects, I've integrated <mark>Stripe
                                     payments</mark> and <mark>Agora video calls</mark> in healthcare workflows,
                                 <mark>Firebase Cloud Messaging</mark> and Crashlytics in a video platform, and signed
                                 <mark>Cloudinary uploads</mark>. I've also built offline-first features using ObjectBox
-                                and Hive, along with scheduled background reminders.</p>
+                                and Hive, along with scheduled background reminders.
+                            </p>
                         </div>
                     </div>
                     <div class="principles">
@@ -3600,47 +4048,132 @@
                                     </svg>CI/CD Workflow</a>
                             </div>
                         </div>
-                        <!-- Asset slots: add real screenshots at the paths below (16:10 landscape recommended). -->
-                        <div class="feat-shots">
-                            <div class="shot shot--wide shot--stream">
-                                <img class="shot-img" src="assets/screenshots/stream-pro-home.png"
-                                    alt="Stream Pro mobile client — video discovery and home feed screen" loading="lazy"
-                                    decoding="async">
-                                <div class="shot-fallback">
-                                    <svg class="shot-ic" aria-hidden="true">
-                                        <use href="#i-image" />
-                                    </svg>
-                                    <span class="shot-name">Home feed</span>
-                                    <span class="shot-note">Real screenshot coming soon</span>
-                                    <span class="shot-path">assets/screenshots/stream-pro-home.png</span>
-                                </div>
-                            </div>
-                            <div class="feat-thumbs">
-                                <div class="shot shot--wide shot--sm shot--stream"
-                                    title="Add screenshot: assets/screenshots/stream-pro-upload.png">
-                                    <img class="shot-img" src="assets/screenshots/stream-pro-upload.png"
-                                        alt="Stream Pro mobile client — signed Cloudinary video upload flow"
-                                        loading="lazy" decoding="async">
-                                    <div class="shot-fallback">
-                                        <svg class="shot-ic" aria-hidden="true">
-                                            <use href="#i-image" />
-                                        </svg>
-                                        <span class="shot-name">Upload flow</span>
+                        <div class="stream-showcase">
+                            <div class="stream-device" aria-label="Interactive Stream Pro mobile app preview">
+                                <div class="stream-screen">
+                                    <div class="stream-device-top" aria-hidden="true"><span></span></div>
+                                    <div class="spv-appbar">
+                                        <span class="spv-brand-mark" aria-hidden="true">▶</span>
+                                        <span class="spv-brand-name">Stream Pro</span>
+                                        <span class="spv-demo-label">DEMO PREVIEW</span>
+                                        <span class="spv-search" aria-hidden="true"><svg>
+                                                <use href="#i-search" />
+                                            </svg></span>
+                                    </div>
+                                    <div class="spv-player" role="img" aria-label="Illustrative video player">
+                                        <span class="spv-player-kicker">NOW PLAYING</span>
+                                        <span class="spv-play" aria-hidden="true"><svg>
+                                                <use href="#i-play" />
+                                            </svg></span>
+                                        <span class="spv-player-time">04:12 / 18:36</span>
+                                        <span class="spv-player-progress" aria-hidden="true"><span></span></span>
+                                    </div>
+                                    <div class="spv-details">
+                                        <h4 class="spv-title">Building Better Flutter Apps with Clean Architecture</h4>
+                                        <div class="spv-meta"><span>12.8K views</span><span>2 weeks
+                                                ago</span><span>18:36</span></div>
+                                        <div class="spv-actions">
+                                            <button class="spv-like" id="streamLikeBtn" type="button"
+                                                aria-pressed="false">
+                                                <svg aria-hidden="true">
+                                                    <use href="#i-heart" />
+                                                </svg>
+                                                <span id="streamLikeLabel">Like</span>
+                                                <span id="streamLikeCount">1,284</span>
+                                            </button>
+                                            <span class="spv-action-hint">Tap to like</span>
+                                        </div>
+                                        <div class="spv-channel">
+                                            <span class="spv-channel-avatar" aria-hidden="true">TC</span>
+                                            <span class="spv-channel-info"><strong>Tech Creator</strong><span>18.2K
+                                                    subscribers</span></span>
+                                            <span class="spv-subscribe">Subscribed</span>
+                                        </div>
+                                        <p class="spv-description">A practical walkthrough of app architecture, feature
+                                            organization, and writing maintainable Flutter code.</p>
+                                        <div class="spv-tabs" role="tablist" aria-label="Video details sections">
+                                            <button class="spv-tab" id="spvRelatedTab" type="button" role="tab"
+                                                data-spv-tab="related" aria-selected="true"
+                                                aria-controls="spvRelatedPanel">Related videos</button>
+                                            <button class="spv-tab" id="spvCommentsTab" type="button" role="tab"
+                                                data-spv-tab="comments" aria-selected="false"
+                                                aria-controls="spvCommentsPanel">Comments <span class="spv-tab-count"
+                                                    id="streamCommentCount">2</span></button>
+                                        </div>
+                                        <section class="spv-panel" id="spvRelatedPanel" role="tabpanel"
+                                            aria-labelledby="spvRelatedTab">
+                                            <div class="spv-related-list">
+                                                <article class="spv-related-card">
+                                                    <span class="spv-related-thumb"><svg aria-hidden="true">
+                                                            <use href="#i-play" />
+                                                        </svg></span>
+                                                    <span class="spv-related-info"><strong>Clean Architecture in Flutter
+                                                            — Practical Guide</strong><span>Tech Creator · 8.4K views ·
+                                                            14:22</span></span>
+                                                </article>
+                                                <article class="spv-related-card">
+                                                    <span class="spv-related-thumb purple"><svg aria-hidden="true">
+                                                            <use href="#i-play" />
+                                                        </svg></span>
+                                                    <span class="spv-related-info"><strong>BLoC &amp; Cubit: Managing
+                                                            App State</strong><span>Code Notes · 5.1K views ·
+                                                            11:08</span></span>
+                                                </article>
+                                                <article class="spv-related-card">
+                                                    <span class="spv-related-thumb amber"><svg aria-hidden="true">
+                                                            <use href="#i-play" />
+                                                        </svg></span>
+                                                    <span class="spv-related-info"><strong>Reliable Video Uploads with
+                                                            Cloudinary</strong><span>Dev Journal · 3.7K views ·
+                                                            09:46</span></span>
+                                                </article>
+                                            </div>
+                                        </section>
+                                        <section class="spv-panel" id="spvCommentsPanel" role="tabpanel"
+                                            aria-labelledby="spvCommentsTab" hidden>
+                                            <div class="spv-comments" id="streamCommentsList">
+                                                <article class="spv-comment-item">
+                                                    <span class="spv-comment-avatar" aria-hidden="true">M</span>
+                                                    <span class="spv-comment-body"><span
+                                                            class="spv-comment-head"><strong>Mina</strong><span>2 days
+                                                                ago</span></span>
+                                                        <p>This explanation made the architecture much easier to follow.
+                                                        </p>
+                                                    </span>
+                                                </article>
+                                                <article class="spv-comment-item">
+                                                    <span class="spv-comment-avatar second" aria-hidden="true">S</span>
+                                                    <span class="spv-comment-body"><span
+                                                            class="spv-comment-head"><strong>Salma</strong><span>1 day
+                                                                ago</span></span>
+                                                        <p>Would love to see a deeper example of the repository layer.
+                                                        </p>
+                                                    </span>
+                                                </article>
+                                            </div>
+                                            <form class="spv-comment-form" id="streamCommentForm">
+                                                <input class="spv-comment-input" id="streamCommentInput" type="text"
+                                                    maxlength="180" placeholder="Write a comment…"
+                                                    aria-label="Write a comment" required>
+                                                <button class="spv-post" type="submit">Post</button>
+                                            </form>
+                                        </section>
                                     </div>
                                 </div>
-                                <div class="shot shot--wide shot--sm shot--stream"
-                                    title="Add screenshot: assets/screenshots/stream-pro-player.png">
-                                    <img class="shot-img" src="assets/screenshots/stream-pro-player.png"
-                                        alt="Stream Pro mobile client — video playback screen" loading="lazy"
-                                        decoding="async">
-                                    <div class="shot-fallback">
-                                        <svg class="shot-ic" aria-hidden="true">
-                                            <use href="#i-image" />
-                                        </svg>
-                                        <span class="shot-name">Playback</span>
+                            </div>
+                            <div class="sp-upload" aria-label="Illustrative signed video upload progress">
+                                <svg aria-hidden="true">
+                                    <use href="#i-cloud" />
+                                </svg>
+                                <div class="sp-up-col">
+                                    <div class="sp-up-name"><span>upload_final.mp4</span><em>signed → Cloudinary ✓</em>
+                                    </div>
+                                    <div class="sp-track">
+                                        <div class="sp-fill"></div>
                                     </div>
                                 </div>
                             </div>
+                            <p class="spv-demo-note">Interactive preview · sample data only · no backend connection</p>
                         </div>
                     </div>
                     <div class="pillars">
@@ -4106,6 +4639,86 @@
                 if (img.complete) { img.naturalWidth > 0 ? ok() : fail(); }
                 else { img.addEventListener('load', ok); img.addEventListener('error', fail); }
             });
+
+            /* ---------- Stream Pro preview interactions (local demo only) ---------- */
+            var streamLikeBtn = $('#streamLikeBtn');
+            var streamLikeLabel = $('#streamLikeLabel');
+            var streamLikeCount = $('#streamLikeCount');
+            if (streamLikeBtn && streamLikeLabel && streamLikeCount) {
+                var streamLikes = 1284;
+                var streamLiked = false;
+                streamLikeBtn.addEventListener('click', function () {
+                    streamLiked = !streamLiked;
+                    streamLikes += streamLiked ? 1 : -1;
+                    streamLikeBtn.classList.toggle('is-liked', streamLiked);
+                    streamLikeBtn.setAttribute('aria-pressed', streamLiked ? 'true' : 'false');
+                    streamLikeLabel.textContent = streamLiked ? 'Liked' : 'Like';
+                    streamLikeCount.textContent = streamLikes.toLocaleString('en-US');
+                });
+            }
+
+            var streamTabs = $$('[data-spv-tab]');
+            var streamRelatedPanel = $('#spvRelatedPanel');
+            var streamCommentsPanel = $('#spvCommentsPanel');
+            function activateStreamTab(name) {
+                streamTabs.forEach(function (tab) {
+                    var active = tab.getAttribute('data-spv-tab') === name;
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                });
+                if (streamRelatedPanel) streamRelatedPanel.hidden = name !== 'related';
+                if (streamCommentsPanel) streamCommentsPanel.hidden = name !== 'comments';
+            }
+            streamTabs.forEach(function (tab) {
+                tab.addEventListener('click', function () {
+                    activateStreamTab(tab.getAttribute('data-spv-tab'));
+                });
+            });
+
+            var streamCommentForm = $('#streamCommentForm');
+            var streamCommentInput = $('#streamCommentInput');
+            var streamCommentsList = $('#streamCommentsList');
+            var streamCommentCount = $('#streamCommentCount');
+            if (streamCommentForm && streamCommentInput && streamCommentsList) {
+                streamCommentForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    var message = streamCommentInput.value.trim();
+                    if (!message) return;
+
+                    var item = document.createElement('article');
+                    item.className = 'spv-comment-item';
+
+                    var avatar = document.createElement('span');
+                    avatar.className = 'spv-comment-avatar you';
+                    avatar.setAttribute('aria-hidden', 'true');
+                    avatar.textContent = 'Y';
+
+                    var body = document.createElement('span');
+                    body.className = 'spv-comment-body';
+
+                    var head = document.createElement('span');
+                    head.className = 'spv-comment-head';
+                    var author = document.createElement('strong');
+                    author.textContent = 'You';
+                    var timestamp = document.createElement('span');
+                    timestamp.textContent = 'Just now';
+                    head.appendChild(author);
+                    head.appendChild(timestamp);
+
+                    var commentText = document.createElement('p');
+                    commentText.textContent = message;
+                    body.appendChild(head);
+                    body.appendChild(commentText);
+                    item.appendChild(avatar);
+                    item.appendChild(body);
+                    streamCommentsList.prepend(item);
+
+                    if (streamCommentCount) {
+                        var count = parseInt(streamCommentCount.textContent, 10) || 0;
+                        streamCommentCount.textContent = String(count + 1);
+                    }
+                    streamCommentInput.value = '';
+                });
+            }
 
             /* ---------- CV button: reveal only when the PDF actually exists ---------- */
             var cv = $('#cvBtn');
